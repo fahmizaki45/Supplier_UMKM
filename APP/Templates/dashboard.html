@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — SPK Supplier UMKM{% endblock %}
+{% block page_title %}Dashboard Ringkasan{% endblock %}
+
+{% block content %}
+<div class="row g-3 mb-4">
+  <div class="col-md-3">
+    <div class="card-modern p-3 d-flex align-items-center gap-3">
+      <div class="kpi-icon bg-primary bg-opacity-10 text-primary"><i class="bi bi-sliders"></i></div>
+      <div>
+        <div class="small text-muted">Total Kriteria</div>
+        <div class="fs-4 fw-bold">{{ total_kriteria }}</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card-modern p-3 d-flex align-items-center gap-3">
+      <div class="kpi-icon bg-success bg-opacity-10 text-success"><i class="bi bi-truck"></i></div>
+      <div>
+        <div class="small text-muted">Data Supplier</div>
+        <div class="fs-4 fw-bold">{{ total_alternatif }}</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card-modern p-3 d-flex align-items-center gap-3">
+      <div class="kpi-icon bg-warning bg-opacity-10 text-warning"><i class="bi bi-magic"></i></div>
+      <div>
+        <div class="small text-muted">Riwayat Prediksi</div>
+        <div class="fs-4 fw-bold">{{ total_prediksi }}</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card-modern p-3 d-flex align-items-center gap-3">
+      <div class="kpi-icon bg-info bg-opacity-10 text-info"><i class="bi bi-shield-check"></i></div>
+      <div>
+        <div class="small text-muted">Peran Aktif</div>
+        <div class="fs-5 fw-bold text-uppercase">{{ user.role }}</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="card-modern p-4">
+  <h6 class="fw-bold mb-1">Akses Cepat Modul ({{ user.role|capitalize }})</h6>
+  <p class="small text-muted mb-3">Setiap modul di bawah siap disambungkan dengan fitur anggota kelompok.</p>
+  <div class="row g-3">
+    {% if user.role == 'admin' %}
+    <div class="col-md-4">
+      <div class="p-3 border rounded-3 h-100">
+        <span class="badge text-bg-secondary mb-2">Anggota 2</span>
+        <h6 class="fw-bold">CRUD Kriteria &amp; Skala</h6>
+        <p class="small text-muted mb-0">Atur bobot, jenis benefit/cost, dan skala 1–5 secara dinamis.</p>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="p-3 border rounded-3 h-100">
+        <span class="badge text-bg-secondary mb-2">Anggota 3</span>
+        <h6 class="fw-bold">Training &amp; Retrain ML</h6>
+        <p class="small text-muted mb-0">Latih ulang MLP &amp; Decision Tree (70:30 / 80:20) dalam 1 klik.</p>
+      </div>
+    </div>
+    {% endif %}
+    {% if user.role in ['admin', 'penilai'] %}
+    <div class="col-md-4">
+      <div class="p-3 border rounded-3 h-100">
+        <span class="badge text-bg-secondary mb-2">Anggota 2</span>
+        <h6 class="fw-bold">Penilaian &amp; Hitung WP</h6>
+        <p class="small text-muted mb-0">Input ≥60 data supplier dan hitung vektor S, V, serta peringkat.</p>
+      </div>
+    </div>
+    {% endif %}
+    <div class="col-md-4">
+      <div class="p-3 border rounded-3 h-100">
+        <span class="badge text-bg-success mb-2">Mode Pengguna</span>
+        <h6 class="fw-bold">Prediksi Tanpa Bobot</h6>
+        <p class="small text-muted mb-0">Masukkan nilai kriteria calon supplier untuk melihat prediksi kelayakan.</p>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="p-3 border rounded-3 h-100">
+        <span class="badge text-bg-primary mb-2">Anggota 1</span>
+        <h6 class="fw-bold">Ekspor Laporan</h6>
+        <p class="small text-muted mb-0">Unduh hasil peringkat WP dan evaluasi model ke PDF/Excel.</p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Login — SPK Supplier UMKM</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <style>
+    body { font-family: 'Plus Jakarta Sans', sans-serif; background: #f1f5f9; }
+    .login-card { border: none; border-radius: 20px; overflow: hidden; box-shadow: 0 20px 45px rgba(15,23,42,0.1); }
+    .brand-panel { background: linear-gradient(135deg, #0f172a 0%, #065f46 100%); color: #fff; }
+  </style>
+</head>
+<body class="d-flex align-items-center min-vh-100 py-4">
+  <div class="container" style="max-width: 880px;">
+    <div class="card login-card">
+      <div class="row g-0">
+        <div class="col-md-5 brand-panel p-5 d-flex flex-column justify-content-between">
+          <div>
+            <div class="d-flex align-items-center gap-2 mb-4">
+              <i class="bi bi-box-seam-fill text-success fs-3"></i>
+              <span class="fw-bold fs-5">SPK Supplier UMKM</span>
+            </div>
+            <h4 class="fw-bold mb-3">Pemilihan Supplier Bahan Baku Lebih Cerdas</h4>
+            <p class="small text-white-50">Menggabungkan metode <strong>Weighted Product (WP)</strong> dengan prediksi <strong>Machine Learning</strong> agar keputusan lebih cepat dan objektif.</p>
+          </div>
+          <div class="small text-white-50">UAS Sistem Informasi • 2026</div>
+        </div>
+
+        <div class="col-md-7 bg-white p-5">
+          <h4 class="fw-bold mb-1">Selamat Datang</h4>
+          <p class="text-muted small mb-4">Silakan masuk menggunakan akun peran Anda.</p>
+
+          {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for cat, msg in messages %}
+              <div class="alert alert-{{ cat }} py-2 small rounded-3">{{ msg }}</div>
+            {% endfor %}
+          {% endwith %}
+
+          <form method="POST">
+            <div class="mb-3">
+              <label class="form-label small fw-semibold">Username</label>
+              <div class="input-group">
+                <span class="input-group-text bg-light"><i class="bi bi-person"></i></span>
+                <input type="text" name="username" class="form-control" placeholder="admin / penilai / pimpinan" required>
+              </div>
+            </div>
+            <div class="mb-4">
+              <label class="form-label small fw-semibold">Password</label>
+              <div class="input-group">
+                <span class="input-group-text bg-light"><i class="bi bi-lock"></i></span>
+                <input type="password" name="password" class="form-control" placeholder="Masukkan password" required>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-success w-100 py-2 fw-semibold rounded-3">
+              Masuk ke Sistem <i class="bi bi-arrow-right ms-1"></i>
+            </button>
+          </form>
+
+          <div class="mt-4 pt-3 border-top small text-muted">
+            <strong>Akun uji:</strong> <code>admin</code>/<code>admin123</code> • <code>penilai</code>/<code>penilai123</code> • <code>pimpinan</code>/<code>pimpinan123</code>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
