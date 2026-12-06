@@ -33,11 +33,13 @@
         <span>SPK Supplier UMKM</span>
       </div>
       <nav class="nav flex-column">
-        <a class="nav-link active" href="{{ url_for('auth.dashboard') }}">
+        <a class="nav-link {{ 'active' if request.endpoint == 'auth.dashboard' else '' }}" href="{{ url_for('auth.dashboard') }}">
           <i class="bi bi-grid-1x2-fill"></i> Dashboard
         </a>
         {% if current_user.role == 'admin' %}
-        <a class="nav-link" href="#"><i class="bi bi-sliders"></i> Kriteria &amp; Bobot</a>
+        <a class="nav-link {{ 'active' if request.endpoint == 'wp.list_kriteria' else '' }}" href="{{ url_for('wp.list_kriteria') }}">
+          <i class="bi bi-sliders"></i> Kriteria &amp; Bobot
+        </a>
         <a class="nav-link" href="#"><i class="bi bi-cpu-fill"></i> Training &amp; Retrain ML</a>
         {% endif %}
         {% if current_user.role in ['admin', 'penilai'] %}

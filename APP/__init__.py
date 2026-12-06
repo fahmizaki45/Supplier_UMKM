@@ -3,6 +3,7 @@ from flask_login import LoginManager
 from werkzeug.security import generate_password_hash
 from app.models.database import db, User
 from app.routes.auth import auth_bp
+from app.routes.wp import wp_bp
 
 
 def create_app():
@@ -22,6 +23,8 @@ def create_app():
         return db.session.get(User, int(user_id))
 
     app.register_blueprint(auth_bp)
+    app.register_blueprint(wp_bp)
+    
 
     with app.app_context():
         db.create_all()

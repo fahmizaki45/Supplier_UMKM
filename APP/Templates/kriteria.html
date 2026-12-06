@@ -1,0 +1,173 @@
+{% extends "base.html" %}
+{% block title %}Kriteria &amp; Bobot — SPK Supplier UMKM{% endblock %}
+{% block page_title %}Manajemen Kriteria, Bobot &amp; Skala (3NF){% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <div>
+    <span class="badge text-bg-light border px-3 py-2">
+      Total Kriteria: <strong>{{ kriteria_list|length }}</strong>
+    </span>
+    <span class="badge text-bg-light border px-3 py-2 ms-2">
+      Total Bobot Mentah: <strong>{{ "%.2f"|format(total_bobot) }}</strong> (Otomatis dinormalisasi ke 100%)
+    </span>
+  </div>
+  <button class="btn btn-success rounded-3 fw-semibold" data-bs-toggle="modal" data-bs-target="#modalTambah">
+    <i class="bi bi-plus-lg me-1"></i> Tambah Kriteria
+  </button>
+</div>
+
+<div class="card-modern p-3">
+  <div class="table-responsive">
+    <table class="table table-hover align-middle mb-0">
+      <thead class="table-light">
+        <tr>
+          <th>Kode</th>
+          <th>Nama Kriteria</th>
+          <th>Jenis</th>
+          <th>Bobot (w)</th>
+          <th>Normalisasi (W)</th>
+          <th>Justifikasi Narasumber</th>
+          <th class="text-end">Aksi</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for k in kriteria_list %}
+        <tr>
+          <td class="fw-bold">{{ k.kode_kriteria }}</td>
+          <td>{{ k.nama_kriteria }}</td>
+          <td>
+            {% if k.jenis == 'benefit' %}
+              <span class="badge text-bg-success bg-opacity-10 text-success border border-success-subtle">Benefit (+)</span>
+            {% else %}
+              <span class="badge text-bg-danger bg-opacity-10 text-danger border border-danger-subtle">Cost (-)</span>
+            {% endif %}
+          </td>
+          <td class="fw-semibold">{{ k.bobot }}</td>
+          <td>{{ "%.4f"|format(k.bobot / total_bobot) }} ({{ "%.1f"|format((k.bobot / total_bobot) * 100) }}%)</td>
+          <td class="small text-muted">{{ k.justifikasi or '-' }}</td>
+          <td class="text-end text-nowrap">
+            <button class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#modalSkala{{ k.id_kriteria }}">
+              <i class="bi bi-list-ol"></i> Skala 1–5
+            </button>
+            <button class="btn btn-sm btn-outline-secondary" data-bs-toggle="modal" data-bs-target="#modalEdit{{ k.id_kriteria }}">
+              <i class="bi bi-pencil"></i>
+            </button>
+            <form method="POST" action="{{ url_for('wp.hapus_kriteria', id_kriteria=k.id_kriteria) }}" class="d-inline" onsubmit="return confirm('Hapus kriteria {{ k.kode_kriteria }}?')">
+              <button type="submit" class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button>
+            </form>
+          </td>
+        </tr>
+
+        <!-- Modal Edit Kriteria -->
+        <div class="modal fade" id="modalEdit{{ k.id_kriteria }}" tabindex="-1">
+          <div class="modal-dialog">
+            <form method="POST" action="{{ url_for('wp.edit_kriteria', id_kriteria=k.id_kriteria) }}" class="modal-content">
+              <div class="modal-header">
+                <h6 class="modal-title fw-bold">Edit Kriteria {{ k.kode_kriteria }}</h6>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+              </div>
+              <div class="modal-body">
+                <div class="mb-3">
+                  <label class="form-label small fw-semibold">Nama Kriteria</label>
+                  <input type="text" name="nama_kriteria" class="form-control" value="{{ k.nama_kriteria }}" required>
+                </div>
+                <div class="row g-2 mb-3">
+                  <div class="col-6">
+                    <label class="form-label small fw-semibold">Jenis</label>
+                    <select name="jenis" class="form-select">
+                      <option value="benefit" {{ 'selected' if k.jenis == 'benefit' }}>Benefit (Makin besar makin baik)</option>
+                      <option value="cost" {{ 'selected' if k.jenis == 'cost' }}>Cost (Makin kecil makin baik)</option>
+                    </select>
+                  </div>
+                  <div class="col-6">
+                    <label class="form-label small fw-semibold">Bobot (1–5)</label>
+                    <input type="number" step="0.1" min="0.1" name="bobot" class="form-control" value="{{ k.bobot }}" required>
+                  </div>
+                </div>
+                <div class="mb-2">
+                  <label class="form-label small fw-semibold">Justifikasi Narasumber</label>
+                  <textarea name="justifikasi" class="form-control" rows="2">{{ k.justifikasi or '' }}</textarea>
+                </div>
+              </div>
+              <div class="modal-footer">
+                <button type="submit" class="btn btn-success">Simpan Perubahan</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- Modal Kamus Skala 1-5 (Tabel skala_penilaian) -->
+        <div class="modal fade" id="modalSkala{{ k.id_kriteria }}" tabindex="-1">
+          <div class="modal-dialog">
+            <form method="POST" action="{{ url_for('wp.edit_skala', id_kriteria=k.id_kriteria) }}" class="modal-content">
+              <div class="modal-header">
+                <h6 class="modal-title fw-bold">Kamus Skala 1–5: {{ k.kode_kriteria }} ({{ k.nama_kriteria }})</h6>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+              </div>
+              <div class="modal-body">
+                {% for s in k.skala_list|sort(attribute='nilai_angka') %}
+                <div class="input-group mb-2">
+                  <span class="input-group-text fw-bold">Nilai {{ s.nilai_angka }}</span>
+                  <input type="text" name="skala_{{ s.nilai_angka }}" class="form-control" value="{{ s.keterangan }}" required>
+                </div>
+                {% endfor %}
+              </div>
+              <div class="modal-footer">
+                <button type="submit" class="btn btn-primary">Simpan Kamus Skala</button>
+              </div>
+            </form>
+          </div>
+        </div>
+        {% else %}
+        <tr><td colspan="7" class="text-center text-muted py-4">Belum ada kriteria. Klik "Tambah Kriteria" untuk memulai.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Modal Tambah Kriteria -->
+<div class="modal fade" id="modalTambah" tabindex="-1">
+  <div class="modal-dialog">
+    <form method="POST" class="modal-content">
+      <div class="modal-header">
+        <h6 class="modal-title fw-bold">Tambah Kriteria Baru</h6>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <div class="row g-2 mb-3">
+          <div class="col-4">
+            <label class="form-label small fw-semibold">Kode</label>
+            <input type="text" name="kode_kriteria" class="form-control" placeholder="C1" required>
+          </div>
+          <div class="col-8">
+            <label class="form-label small fw-semibold">Nama Kriteria</label>
+            <input type="text" name="nama_kriteria" class="form-control" placeholder="Harga Bahan Baku" required>
+          </div>
+        </div>
+        <div class="row g-2 mb-3">
+          <div class="col-6">
+            <label class="form-label small fw-semibold">Jenis</label>
+            <select name="jenis" class="form-select">
+              <option value="benefit">Benefit (+)</option>
+              <option value="cost">Cost (-)</option>
+            </select>
+          </div>
+          <div class="col-6">
+            <label class="form-label small fw-semibold">Bobot (1–5)</label>
+            <input type="number" step="0.1" min="0.1" name="bobot" class="form-control" value="4" required>
+          </div>
+        </div>
+        <div class="mb-2">
+          <label class="form-label small fw-semibold">Justifikasi Narasumber</label>
+          <textarea name="justifikasi" class="form-control" rows="2" placeholder="Alasan bobot dari narasumber UMKM"></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="submit" class="btn btn-success">Simpan Kriteria</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}
