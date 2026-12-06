@@ -6,9 +6,10 @@ Aplikasi web Sistem Pendukung Keputusan (SPK) menggunakan metode **Weighted Prod
 ## Anggota Kelompok & Pembagian Modul
 
 | No | Nama Lengkap | NIM | Akun GitHub | Modul / Tanggung Jawab Utama |
-| 1 | Fahmi Zaki Darmawan | 240605110239 | fahmizaki45 | Web Core, Database (3NF), Login & RBAC (`admin`, `penilai`, `pimpinan`), Ekspor Laporan |
-| 2 | [Ahmad Ainur Rafi] | [240605110020] | [ainurrafi30] | CRUD Kriteria/Bobot/Skala Dinamis, Mesin Hitung WP (Vektor S, V, Peringkat), Konsolidasi Data UMKM |
-| 3 | [Ahmad Zamroni] | [240605110216] | [Z4m04] | Pelatihan & Evaluasi 2 Model ML (70:30 & 80:20), Fitur Retrain, Mode Pengguna (Prediksi Tanpa Bobot) |
+| :--- | :--- | :--- | :--- | :--- |
+| 1 | Fahmi Zaki Darmawan | 240605110239 | @fahmizaki45 | Web Core, Database (3NF), Login & RBAC (`admin`, `penilai`, `pimpinan`), Ekspor Laporan |
+| 2 | Ahmad Ainur Rafi | 240605110020 | @ainurrafi30 | CRUD Kriteria/Bobot/Skala Dinamis, Mesin Hitung WP (Vektor S, V, Peringkat), Konsolidasi Data UMKM |
+| 3 | Ahmad Zamroni | 240605110216 | @Z4m04 | Pelatihan & Evaluasi 2 Model ML (70:30 & 80:20), Fitur Retrain, Mode Pengguna (Prediksi Tanpa Bobot) |
 
 ## Fitur Utama
 
