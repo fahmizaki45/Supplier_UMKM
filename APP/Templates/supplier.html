@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+{% block page_title %}Data Alternatif Supplier &amp; Penilaian{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+  <span class="badge bg-white text-dark border px-3 py-2">Total Supplier: {{ alt_list|length }} (Target minimal 60 data nyata)</span>
+  <div class="d-flex gap-2 flex-wrap">
+    <a href="{{ url_for('wp.template_csv') }}" class="btn btn-outline-secondary btn-sm">Unduh Template CSV</a>
+    {% if current_user.role in ['admin', 'penilai'] %}
+    <button class="btn btn-outline-primary btn-sm" data-bs-toggle="modal" data-bs-target="#modalImport">Import CSV / Excel</button>
+    <button class="btn btn-success btn-sm" data-bs-toggle="modal" data-bs-target="#modalTambah">+ Tambah Supplier</button>
+    {% endif %}
+    {% if current_user.role == 'admin' and alt_list|length > 0 %}
+    <form method="POST" action="{{ url_for('wp.hapus_semua_supplier') }}" onsubmit="return confirm('Kosongkan semua data supplier?')">
+      <button class="btn btn-outline-danger btn-sm">Hapus Semua</button>
+    </form>
+    {% endif %}
+  </div>
+</div>
+
+<div class="card-soft p-3">
+  <div class="table-responsive">
+    <table class="table table-hover align-middle mb-0 small">
+      <thead class="table-light">
+        <tr>
+          <th>Kode</th>
+          <th>Nama Supplier</th>
+          <th>Bahan</th>
+          {% for k in kriteria_list %}<th class="text-center">{{ k.kode_kriteria }}</th>{% endfor %}
+          <th>Keputusan Manual</th>
+          {% if current_user.role in ['admin', 'penilai'] %}<th class="text-end">Aksi</th>{% endif %}
+        </tr>
+      </thead>
+      <tbody>
+        {% for a in alt_list %}
+        <tr>
+          <td class="fw-bold">{{ a.kode_alternatif }}</td>
+          <td>{{ a.nama_supplier }}</td>
+          <td>{{ a.kategori_bahan or '-' }}</td>
+          {% for k in kriteria_list %}
+          <td class="text-center">{{ nilai_map.get(a.id_alternatif, {}).get(k.id_kriteria, '-') }}</td>
+          {% endfor %}
+          <td>
+            {% if a.keputusan_manual %}
+              <span class="badge bg-info-subtle text-dark">{{ a.keputusan_manual }}</span>
+            {% else %}-{% endif %}
+          </td>
+          {% if current_user.role in ['admin', 'penilai'] %}
+          <td class="text-end">
+            <form method="POST" action="{{ url_for('wp.hapus_supplier', id_alternatif=a.id_alternatif) }}" class="d-inline" onsubmit="return confirm('Hapus {{ a.kode_alternatif }}?')">
+              <button class="btn btn-sm btn-outline-danger">Hapus</button>
+            </form>
+          </td>
+          {% endif %}
+        </tr>
+        {% else %}
+        <tr><td colspan="{{ kriteria_list|length + 5 }}" class="text-center text-muted py-4">Belum ada data supplier. Tambah manual atau Import CSV/Excel.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="modal fade" id="modalImport" tabindex="-1">
+  <div class="modal-dialog">
+    <form method="POST" action="{{ url_for('wp.import_supplier') }}" enctype="multipart/form-data" class="modal-content">
+      <div class="modal-header"><h5 class="modal-title">Import CSV / Excel Supplier</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+      <div class="modal-body">
+        <p class="small text-muted">Unggah file <code>.csv</code> atau <code>.xlsx</code> dengan kolom: <code>kode_alternatif, nama_supplier, kategori_bahan, sumber_umkm, keputusan_manual, C1..C5</code>.</p>
+        <input type="file" name="file" accept=".csv,.xlsx,.xls" class="form-control" required>
+      </div>
+      <div class="modal-footer"><button class="btn btn-primary">Unggah &amp; Import</button></div>
+    </form>
+  </div>
+</div>
+
+<div class="modal fade" id="modalTambah" tabindex="-1">
+  <div class="modal-dialog">
+    <form method="POST" class="modal-content">
+      <div class="modal-header"><h5 class="modal-title">Tambah Supplier Baru</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+      <div class="modal-body">
+        <div class="row g-2 mb-2">
+          <div class="col-4"><label class="form-label">Kode</label><input name="kode_alternatif" class="form-control" placeholder="S73" required></div>
+          <div class="col-8"><label class="form-label">Nama Supplier</label><input name="nama_supplier" class="form-control" required></div>
+        </div>
+        <div class="row g-2 mb-2">
+          <div class="col"><label class="form-label">Kategori Bahan</label><input name="kategori_bahan" class="form-control"></div>
+          <div class="col"><label class="form-label">Sumber UMKM</label><input name="sumber_umkm" class="form-control"></div>
+        </div>
+        <div class="mb-2"><label class="form-label">Keputusan Manual (opsional)</label>
+          <select name="keputusan_manual" class="form-select">
+            <option value="">-- Kosongkan --</option>
+            <option value="Prioritas">Prioritas</option>
+            <option value="Cadangan">Cadangan</option>
+            <option value="Tidak Direkomendasikan">Tidak Direkomendasikan</option>
+          </select>
+        </div>
+        <hr>
+        <div class="row g-2">
+          {% for k in kriteria_list %}
+          <div class="col-6">
+            <label class="form-label small">{{ k.kode_kriteria }} — {{ k.nama_kriteria }}</label>
+            <input type="number" min="1" max="5" name="nilai_{{ k.id_kriteria }}" class="form-control" value="3" required>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+      <div class="modal-footer"><button class="btn btn-success">Simpan Supplier</button></div>
+    </form>
+  </div>
+</div>
+{% endblock %}

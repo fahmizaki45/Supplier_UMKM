@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block page_title %}Perhitungan Weighted Product (Vektor S, V &amp; Peringkat){% endblock %}
+{% block content %}
+<div class="card-soft p-3 mb-3">
+  <form method="POST" class="row g-2 align-items-end">
+    <div class="col-md-5">
+      <label class="form-label small fw-semibold">Skema Pelabelan Kelas (untuk Dataset Latih ML)</label>
+      <select name="skema_kelas" class="form-select">
+        <option value="3" selected>3 Kelas (Prioritas / Cadangan / Tidak Direkomendasikan)</option>
+        <option value="2">2 Kelas (Layak / Tidak Layak — berdasarkan rata-rata V)</option>
+      </select>
+    </div>
+    <div class="col-auto">
+      <button class="btn btn-success">Jalankan Perhitungan WP</button>
+    </div>
+  </form>
+</div>
+
+<div class="card-soft p-3">
+  <div class="table-responsive">
+    <table class="table table-hover align-middle mb-0 small">
+      <thead class="table-light">
+        <tr>
+          <th>Peringkat</th>
+          <th>Kode</th>
+          <th>Nama Supplier</th>
+          <th>Vektor S</th>
+          <th>Vektor V</th>
+          <th>Label WP</th>
+          <th>Keputusan Manual</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for h in hasil_list %}
+        <tr>
+          <td class="fw-bold">#{{ h.peringkat }}</td>
+          <td class="fw-semibold">{{ h.alternatif.kode_alternatif }}</td>
+          <td>{{ h.alternatif.nama_supplier }}</td>
+          <td class="font-monospace">{{ "%.6f"|format(h.vektor_s) }}</td>
+          <td class="font-monospace text-primary fw-semibold">{{ "%.6f"|format(h.vektor_v) }}</td>
+          <td>
+            <span class="badge {{ 'bg-success' if h.label_wp in ['Prioritas','Layak'] else ('bg-warning text-dark' if h.label_wp == 'Cadangan' else 'bg-danger') }}">
+              {{ h.label_wp }}
+            </span>
+          </td>
+          <td>{{ h.alternatif.keputusan_manual or '-' }}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="7" class="text-center text-muted py-4">Belum ada hasil perhitungan WP. Klik "Jalankan Perhitungan WP".</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

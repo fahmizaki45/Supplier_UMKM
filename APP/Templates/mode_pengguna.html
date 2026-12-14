@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block page_title %}Mode Pengguna — Prediksi Supplier Tanpa Input Bobot{% endblock %}
+{% block content %}
+<div class="row g-3">
+  <div class="col-md-5">
+    <div class="card-soft p-3">
+      <h6 class="fw-bold mb-2">Input Penilaian Supplier Baru (Skala 1–5)</h6>
+      <p class="small text-muted">Cukup masukkan nilai 1–5 untuk setiap kriteria; model ML (<strong>{{ state.active_model_name }}</strong>) akan memprediksi kelayakan supplier tanpa perlu mengatur bobot manual.</p>
+      <form method="POST">
+        <div class="mb-2">
+          <label class="form-label small fw-semibold">Nama Supplier / Kandidat</label>
+          <input name="nama_kandidat" class="form-control" placeholder="Contoh: Toko Sayur Baru Dinoyo" required>
+        </div>
+        {% for k in kriteria_list %}
+        <div class="mb-2">
+          <label class="form-label small fw-semibold">{{ k.kode_kriteria }} — {{ k.nama_kriteria }} ({{ k.jenis|upper }})</label>
+          <select name="nilai_{{ k.id_kriteria }}" class="form-select form-select-sm">
+            {% for n in range(1, 6) %}
+            <option value="{{ n }}" {% if n == 3 %}selected{% endif %}>{{ n }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        {% endfor %}
+        <button class="btn btn-success w-100 mt-2" {% if not state.trained %}disabled{% endif %}>Prediksi Kelayakan Supplier</button>
+      </form>
+      {% if hasil_prediksi %}
+      <div class="alert alert-info mt-3 mb-0">
+        <div class="small text-muted">Hasil Prediksi untuk <strong>{{ hasil_prediksi.nama }}</strong>:</div>
+        <div class="fs-5 fw-bold">{{ hasil_prediksi.label }}</div>
+        <div class="small">Model: {{ hasil_prediksi.model }}</div>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+  <div class="col-md-7">
+    <div class="card-soft p-3">
+      <h6 class="fw-bold mb-2">Riwayat Prediksi Mode Pengguna</h6>
+      <div class="table-responsive">
+        <table class="table table-sm align-middle small mb-0">
+          <thead class="table-light">
+            <tr><th>Waktu</th><th>Input</th><th>Hasil Prediksi</th><th>Model</th></tr>
+          </thead>
+          <tbody>
+            {% for r in riwayat_list %}
+            <tr>
+              <td class="text-nowrap">{{ r.tanggal_prediksi.strftime('%d/%m %H:%M') }}</td>
+              <td class="font-monospace small">{{ r.input_json }}</td>
+              <td><span class="badge bg-success">{{ r.label_prediksi }}</span></td>
+              <td class="small">{{ r.model_digunakan }}</td>
+            </tr>
+            {% else %}
+            <tr><td colspan="4" class="text-center text-muted py-4">Belum ada riwayat prediksi.</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

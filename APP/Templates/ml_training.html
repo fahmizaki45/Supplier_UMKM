@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+{% block page_title %}Pelatihan, Retrain &amp; Evaluasi Model Machine Learning{% endblock %}
+{% block content %}
+<div class="card-soft p-3 mb-3">
+  <form method="POST" class="row g-3 align-items-end">
+    <div class="col-md-4">
+      <label class="form-label small fw-semibold">Parameter <code>random_state</code></label>
+      <input type="number" name="random_state" class="form-control" value="{{ state.random_state }}">
+      <div class="form-text">Pakai <strong>42</strong> untuk kelompok, atau 3 digit akhir NIM (<code>239</code> / <code>20</code> / <code>216</code>) untuk eksperimen individual.</div>
+    </div>
+    <div class="col-auto">
+      <button class="btn btn-success" {% if not has_wp %}disabled{% endif %}>Latih / Retrain 2 Model (70:30 &amp; 80:20)</button>
+    </div>
+  </form>
+</div>
+
+{% if state.trained %}
+<div class="alert alert-success d-flex justify-content-between align-items-center flex-wrap">
+  <div><strong>Model Aktif (Mode Pengguna):</strong> {{ state.active_model_name }} &bull; Data: <strong>{{ state.n_samples }} baris</strong> &bull; <code>random_state={{ state.random_state }}</code></div>
+  <span class="badge bg-white text-dark border">Fitur: {{ state.feature_codes|join(', ') }}</span>
+</div>
+
+<div class="card-soft p-3 mb-3">
+  <h6 class="fw-bold mb-3">Perbandingan 2 Model Klasifikasi (Split 70:30 vs 80:20)</h6>
+  <div class="table-responsive">
+    <table class="table align-middle mb-0 small">
+      <thead class="table-light">
+        <tr><th>Model</th><th>Split</th><th>Train / Test</th><th>Akurasi</th><th>Precision (Macro)</th><th>Recall (Macro)</th><th>F1-Score (Macro)</th></tr>
+      </thead>
+      <tbody>
+        {% for r in state.summary_rows %}
+        <tr>
+          <td class="fw-semibold">{{ r.model }}</td>
+          <td>{{ r.split }}</td>
+          <td>{{ r.train_test }}</td>
+          <td class="fw-bold">{{ "%.1f%%"|format(r.acc) }}</td>
+          <td>{{ "%.1f%%"|format(r.precision) }}</td>
+          <td>{{ "%.1f%%"|format(r.recall) }}</td>
+          <td>{{ "%.1f%%"|format(r.f1) }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="row g-3 mb-3">
+  {% for d in state.details %}
+  <div class="col-md-6">
+    <div class="card-soft p-3 h-100">
+      <h6 class="fw-bold">{{ d.title }}</h6>
+      <div class="small text-muted mb-2">Confusion Matrix (Baris = Aktual, Kolom = Prediksi):</div>
+      <table class="table table-bordered table-sm text-center small mb-3">
+        <thead class="table-light">
+          <tr><th>Aktual \ Pred</th>{% for c in d.classes %}<th>{{ c }}</th>{% endfor %}</tr>
+        </thead>
+        <tbody>
+          {% for i in range(d.classes|length) %}
+          <tr>
+            <th class="table-light">{{ d.classes[i] }}</th>
+            {% for val in d.cm[i] %}<td>{{ val }}</td>{% endfor %}
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      <table class="table table-sm small mb-0">
+        <thead class="table-light"><tr><th>Kelas</th><th class="text-end">Precision</th><th class="text-end">Recall</th><th class="text-end">F1</th></tr></thead>
+        <tbody>
+          {% for pc in d.per_class %}
+          <tr>
+            <td>{{ pc.kelas }}</td>
+            <td class="text-end">{{ "%.2f%%"|format(pc.precision) }}</td>
+            <td class="text-end">{{ "%.2f%%"|format(pc.recall) }}</td>
+            <td class="text-end">{{ "%.2f%%"|format(pc.f1) }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+
+<div class="card-soft p-3">
+  <div class="d-flex justify-content-between align-items-center mb-2">
+    <h6 class="fw-bold m-0">Validasi vs Keputusan Manual Narasumber (Target &ge; 10 Data)</h6>
+    <span class="badge bg-primary">Kesesuaian: {{ state.validasi_acc }}% ({{ state.validasi_rows|length }} data)</span>
+  </div>
+  <div class="table-responsive">
+    <table class="table table-sm align-middle mb-0 small">
+      <thead class="table-light">
+        <tr><th>Kode</th><th>Nama Supplier</th><th>Label WP</th><th>Prediksi ML</th><th>Keputusan Manual</th><th>Status</th></tr>
+      </thead>
+      <tbody>
+        {% for v in state.validasi_rows %}
+        <tr>
+          <td class="fw-bold">{{ v.kode }}</td>
+          <td>{{ v.nama }}</td>
+          <td>{{ v.label_wp }}</td>
+          <td>{{ v.pred_ml }}</td>
+          <td>{{ v.manual }}</td>
+          <td><span class="badge {{ 'bg-success' if v.cocok else 'bg-danger' }}">{{ 'Cocok' if v.cocok else 'Berbeda' }}</span></td>
+        </tr>
+        {% else %}
+        <tr><td colspan="6" class="text-center text-muted py-3">Belum ada data yang memiliki kolom Keputusan Manual.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endif %}
+{% endblock %}
