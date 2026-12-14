@@ -4,6 +4,7 @@ from werkzeug.security import generate_password_hash
 from app.models.database import db, User
 from app.routes.auth import auth_bp
 from app.routes.wp import wp_bp
+from app.routes.ml import ml_bp
 
 
 def create_app():
@@ -24,7 +25,7 @@ def create_app():
 
     app.register_blueprint(auth_bp)
     app.register_blueprint(wp_bp)
-    
+    app.register_blueprint(ml_bp)
 
     with app.app_context():
         db.create_all()
