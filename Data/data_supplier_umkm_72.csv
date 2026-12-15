@@ -1,0 +1,73 @@
+kode_alternatif,nama_supplier,kategori_bahan,sumber_umkm,keputusan_manual,C1,C2,C3,C4,C5
+S01,Toko Es Tube Pak Imam,Es Batu Kristal,Narasumber 2,Prioritas,3,5,5,1,4
+S02,Toko Kelontong (Langganan Narasumber 2),Gula Pasir,Narasumber 2,,3,5,5,1,4
+S03,Investor Maliki Food Corner,Bubuk Minuman,Narasumber 2,Prioritas,3,5,5,1,4
+S04,Toko Es Tube (Langganan Narasumber 3),Es Batu Kristal,Narasumber 3,,3,5,5,1,4
+S05,Indogrosir Malang,Mie Instan (Pop Mie),Narasumber 3,Prioritas,3,5,4,5,5
+S06,Indogrosir Malang,Minuman Serbuk Buah (Nutrisari & Marimas),Narasumber 3,,3,5,4,5,5
+S07,Indogrosir Malang,Minuman Cokelat Sachet (Chocolatos & Drink Beng-Beng),Narasumber 3,,3,5,4,5,5
+S08,Indogrosir Malang,"Kopi Sachet (Kapal Api, White Coffee, Good Day)",Narasumber 3,,3,5,4,5,5
+S09,Indogrosir Malang,Minuman Penyegar (Adem Anget),Narasumber 3,,3,5,4,5,5
+S10,Agen Telur KBS (Pasar Terpadu Dinoyo),Telur Ayam Broiler,Narasumber 1 (Pasar Dinoyo),Prioritas,3,5,5,1,4
+S11,Agen Telur KBS (Pasar Terpadu Dinoyo),Telur Asin,Narasumber 1 (Pasar Dinoyo),,3,5,5,1,4
+S12,Kios Pangan TPID Kota Malang (Pasar Dinoyo),Beras,Narasumber 1 (Pasar Dinoyo),Prioritas,3,5,5,1,4
+S13,Kios Pangan TPID Kota Malang (Pasar Dinoyo),Bawang Merah,Narasumber 1 (Pasar Dinoyo),,3,5,5,1,4
+S14,Kios Pangan TPID Kota Malang (Pasar Dinoyo),Bawang Putih,Narasumber 1 (Pasar Dinoyo),,3,5,5,1,4
+S15,Kios Pangan TPID Kota Malang (Pasar Dinoyo),"Cabai (Besar, Rawit Merah, Rawit Ijo)",Narasumber 1 (Pasar Dinoyo),,3,5,5,1,4
+S16,Kios Pangan TPID Kota Malang (Pasar Dinoyo),Gula Pasir,Narasumber 1 (Pasar Dinoyo),,3,5,5,1,4
+S17,Kios Pangan TPID Kota Malang (Pasar Dinoyo),Jagung,Narasumber 1 (Pasar Dinoyo),,3,5,5,1,4
+S18,Kios Pangan TPID Kota Malang (Pasar Dinoyo),Ayam Potong,Narasumber 1 (Pasar Dinoyo),,3,5,5,1,4
+S19,Selep Bumbu Pak Yus (Pasar Terpadu Dinoyo),"Bumbu Basah (Kunyit, Jahe, Laos, Kencur, Kunci)",Narasumber 1 (Pasar Dinoyo),,3,5,5,1,4
+S20,Selep Bumbu Pak Yus (Pasar Terpadu Dinoyo),"Rempah Kering (Ketumbar, Merica, Pala, Kemiri)",Narasumber 1 (Pasar Dinoyo),,3,5,5,1,4
+S21,Selep Daging Rudi Harta (Pasar Terpadu Dinoyo),Daging & Ayam Giling,Narasumber 1 (Pasar Dinoyo),,3,5,5,1,4
+S22,Lapak Sayur Daun — Pasar Terpadu Dinoyo,"Sayur Daun (Sawi Putih, Sawi Ijo, Bayam, Kangkung)",Narasumber 1 (Pasar Dinoyo),Cadangan,3,4,5,4,4
+S23,Lapak Sayur Buah & Umbi — Pasar Terpadu Dinoyo,"Sayur Buah & Umbi (Wortel, Buncis, Terong, Kentang, Kacang Panjang)",Narasumber 1 (Pasar Dinoyo),,3,4,5,1,4
+S24,Lapak Pelengkap & Lalapan — Pasar Terpadu Dinoyo,"Pelengkap (Kemangi, Kecambah, Bawang Prei, Seledri, Tomat, Daun Jeruk, Serai)",Narasumber 1 (Pasar Dinoyo),,3,4,5,1,4
+S25,Lapak Tahu & Tempe — Pasar Terpadu Dinoyo,"Tahu Putih, Tahu Goreng, Tempe Dele & Tempe Menjes",Narasumber 1 (Pasar Dinoyo),,3,5,5,1,4
+S26,Lapak Ikan Pindang & Jeroan — Pasar Terpadu Dinoyo,"Ikan Pindang, Usus & Hati Ayam",Narasumber 1 (Pasar Dinoyo),,3,5,5,1,4
+S27,Sumber Sayur Segar Jaya,"Sayur Daun (Sawi, Bayam, Kangkung)",Observasi Supplier Sekitar UIN Malang,,3,4,5,2,4
+S28,Sumber Sayur Segar Jaya,"Sayur Umbi & Kacang (Wortel, Kentang, Buncis)",Observasi Supplier Sekitar UIN Malang,,3,4,5,2,4
+S29,Sumber Sayur Segar Jaya,Sembako (Minyak Goreng & Gula),Observasi Supplier Sekitar UIN Malang,,3,5,5,2,4
+S30,Kedai Sayur 24 Malang,Sayur Segar,Observasi Supplier Sekitar UIN Malang,,3,4,5,2,4
+S31,Kedai Sayur 24 Malang,"Bumbu Dapur (Bawang, Cabai, Tomat)",Observasi Supplier Sekitar UIN Malang,,3,5,5,2,4
+S32,Kedai Sayur 24 Malang,Ikan & Lauk Basah,Observasi Supplier Sekitar UIN Malang,,3,5,5,2,4
+S33,Kedai Sayur 24 Malang,"Sembako (Garam, Penyedap, Terasi, Asam)",Observasi Supplier Sekitar UIN Malang,,3,5,5,2,4
+S34,Istana Sayur,"Sayur Segar (Wortel, Buncis, Terong)",Observasi Supplier Sekitar UIN Malang,,3,4,5,3,4
+S35,Istana Sayur,"Bumbu Dapur (Jahe, Kunyit, Laos, Serai)",Observasi Supplier Sekitar UIN Malang,,3,5,5,3,4
+S36,Istana Sayur,Daging & Produk Frozen,Observasi Supplier Sekitar UIN Malang,,3,5,5,3,4
+S37,Toko Sayur Candi Panggung,Sayur Segar,Observasi Supplier Sekitar UIN Malang,,3,4,5,3,4
+S38,Toko Sayur Candi Panggung,Tahu & Tempe,Observasi Supplier Sekitar UIN Malang,,3,5,5,3,4
+S39,Toko Sayur Candi Panggung,Telur Ayam,Observasi Supplier Sekitar UIN Malang,,3,5,5,3,4
+S40,Toko Sayur Candi Panggung,Bumbu & Sembako,Observasi Supplier Sekitar UIN Malang,,3,5,5,3,4
+S41,Warung Sayur Segar Candi Panggung,Sayur Daun & Lalapan,Observasi Supplier Sekitar UIN Malang,,3,4,5,3,4
+S42,Warung Sayur Segar Candi Panggung,"Bumbu Dapur (Cabai, Tomat, Bawang)",Observasi Supplier Sekitar UIN Malang,,3,5,5,3,4
+S43,Warung Sayur Segar Kalpataru,Sayur Segar,Observasi Supplier Sekitar UIN Malang,,3,4,5,3,4
+S44,Warung Sayur Segar Kalpataru,Bumbu Dapur,Observasi Supplier Sekitar UIN Malang,,3,5,5,3,4
+S45,Warung Sayur Segar Kalpataru,Daging & Lauk,Observasi Supplier Sekitar UIN Malang,,3,5,5,3,4
+S46,SAYUR SEGER POJOK LANDUNGSARI,Sayur Segar,Observasi Supplier Sekitar UIN Malang,Cadangan,3,4,5,4,4
+S47,SAYUR SEGER POJOK LANDUNGSARI,Ikan & Ayam,Observasi Supplier Sekitar UIN Malang,,3,5,5,4,4
+S48,SAYUR SEGER POJOK LANDUNGSARI,Produk Frozen,Observasi Supplier Sekitar UIN Malang,,3,5,5,4,4
+S49,Ayam Potong Segar (Simpang Gajayana),Ayam Potong Segar,Observasi Supplier Sekitar UIN Malang,,3,5,5,1,4
+S50,Ayam Potong Segar (Simpang Gajayana),Telur Ayam,Observasi Supplier Sekitar UIN Malang,,3,5,5,1,4
+S51,Toko Ayam Moara Jaya Cabang Kota Malang,Ayam Broiler & Fillet,Observasi Supplier Sekitar UIN Malang,,3,5,5,2,4
+S52,Toko Ayam Moara Jaya Cabang Kota Malang,Ikan & Seafood,Observasi Supplier Sekitar UIN Malang,,3,5,5,2,4
+S53,Ayam Potong Segar Bedjo,Ayam Potong Grosir,Observasi Supplier Sekitar UIN Malang,,3,5,5,3,4
+S54,ARAFFA MART FROZEN FOOD,Daging & Frozen Food,Observasi Supplier Sekitar UIN Malang,,3,5,5,2,4
+S55,ARAFFA MART FROZEN FOOD,Saus & Bumbu Masak,Observasi Supplier Sekitar UIN Malang,,3,5,5,2,4
+S56,PROTEIN MEAT STORE & FROZEN FOOD,Ayam & Daging,Observasi Supplier Sekitar UIN Malang,Cadangan,3,5,5,4,4
+S57,PROTEIN MEAT STORE & FROZEN FOOD,Ikan & Telur,Observasi Supplier Sekitar UIN Malang,,3,5,5,4,4
+S58,Agen Telur Dinoyo,Telur Ayam Horn,Observasi Supplier Sekitar UIN Malang,,3,5,5,1,4
+S59,Agen Telur Dinoyo,Telur Kampung / Arab,Observasi Supplier Sekitar UIN Malang,,3,5,5,1,4
+S60,Dwi Bersaudara Toko Beras Murah,Beras,Observasi Supplier Sekitar UIN Malang,,3,5,5,1,4
+S61,Dwi Bersaudara Toko Beras Murah,Minyak Goreng,Observasi Supplier Sekitar UIN Malang,,3,5,5,1,4
+S62,Dwi Bersaudara Toko Beras Murah,Gula Pasir & Telur,Observasi Supplier Sekitar UIN Malang,,3,5,5,1,4
+S63,Agen Telur Malang 2,Telur Ayam Grosir,Observasi Supplier Sekitar UIN Malang,,3,5,5,2,4
+S64,Sabana Bumbu,"Rempah & Bumbu Dapur (Ketumbar, Merica, Kemiri, Pala)",Observasi Supplier Sekitar UIN Malang,,3,5,5,2,4
+S65,Sumber Jaya Mart,Beras & Minyak Goreng,Observasi Supplier Sekitar UIN Malang,,3,5,5,4,4
+S66,Sumber Jaya Mart,"Tepung (Terigu, Beras, Kanji)",Observasi Supplier Sekitar UIN Malang,,3,5,5,4,4
+S67,Niaga Idaman | Sembako Malang,Beras & Minyak Goreng,Observasi Supplier Sekitar UIN Malang,Cadangan,3,5,5,4,4
+S68,Niaga Idaman | Sembako Malang,Es Tube Kristal,Observasi Supplier Sekitar UIN Malang,,3,5,5,4,4
+S69,Cv Podo Seneng,"Sembako Grosir (Gula, Garam, Penyedap, Kacang Tanah)",Observasi Supplier Sekitar UIN Malang,,3,5,5,3,4
+S70,Jaya Grosir,"Mie Jagung, Mie Instan & Kopi Sachet",Observasi Supplier Sekitar UIN Malang,Cadangan,3,5,5,5,4
+S71,Ladira Toko Bahan Kue Gajayana,"Tepung (Terigu, Beras, Kanji) & Gula Merah",Observasi Supplier Sekitar UIN Malang,,3,5,5,1,4
+S72,Prima Rasa Store,"Tepung, Gula & Bubuk Minuman",Observasi Supplier Sekitar UIN Malang,,3,5,5,1,4
